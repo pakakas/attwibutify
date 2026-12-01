@@ -1,6 +1,6 @@
-# attwibutify
+# attwind
 
-**attwibutify** is a small Bun/esbuild plugin that turns bare utility attributes in Svelte components into generated CSS.
+**attwind** is a small Bun/esbuild plugin that turns bare utility attributes in Svelte components into generated CSS.
 
 ```svelte
 <div flex items-center gap-2 px-4 rounded-lg bg-primary>
@@ -8,12 +8,12 @@
 </div>
 ```
 
-Instead of maintaining a utility stylesheet by hand, the plugin scans `.svelte` files and emits matching attribute selectors into `static/attwibutify.css`.
+Instead of maintaining a utility stylesheet by hand, the plugin scans `.svelte` files and emits matching attribute selectors into `static/attwind.css`.
 
 ## Installation
 
 ```bash
-bun add attwibutify
+bun add attwind
 ```
 
 For local development, you can also import `index.ts` directly from the repository.
@@ -23,32 +23,32 @@ For local development, you can also import `index.ts` directly from the reposito
 Register the plugin with an esbuild-compatible Bun build:
 
 ```ts
-import attwibutify from "attwibutify";
+import attwind from "attwind";
 
 await Bun.build({
   entrypoints: ["src/main.ts"],
   outdir: "dist",
-  plugins: [attwibutify],
+  plugins: [attwind],
 });
 ```
 
-Serve or copy `static/attwibutify.css` and add it to your page:
+Serve or copy `static/attwind.css` and add it to your page:
 
 ```html
-<link rel="stylesheet" href="/attwibutify.css" />
+<link rel="stylesheet" href="/attwind.css" />
 ```
 
-The generated stylesheet is written to `static/attwibutify.css` relative to the build working directory.
+The generated stylesheet is written to `static/attwind.css` relative to the build working directory.
 
 ## How it works
 
-At build startup, attwibutify:
+At build startup, attwind:
 
 1. scans `src/**/*.svelte`;
 2. removes `<script>` and `<style>` blocks;
 3. collects bare attributes from Svelte elements and utility strings in `attrsWhen(...)` and `attrsBy(...)` spread helpers;
 4. resolves collected names into CSS declarations; and
-5. writes `static/attwibutify.css`.
+5. writes `static/attwind.css`.
 
 It also listens for Svelte files loaded through esbuild's `onLoad` hook and schedules another generation 200 ms after the latest load.
 
@@ -309,7 +309,7 @@ bun run build
 
 After changing utility behavior, rebuild and inspect:
 
-- `static/attwibutify.css`
+- `static/attwind.css`
 - `ATTR_CSS`
 - `SPACING_SCALE`
 - `SPACING_PREFIX`
