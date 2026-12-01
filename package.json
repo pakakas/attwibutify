@@ -1,5 +1,5 @@
 {
-  "name": "attwibutify",
+  "name": "attwind",
   "version": "0.1.0",
   "description": "A Bun/esbuild plugin that generates CSS from utility attributes in Svelte components.",
   "license": "MIT",
@@ -23,10 +23,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/pakakas/attwibutify.git"
+    "url": "https://github.com/pakakas/attwind.git"
   },
   "bugs": {
-    "url": "https://github.com/pakakas/attwibutify/issues"
+    "url": "https://github.com/pakakas/attwind/issues"
   },
-  "homepage": "https://github.com/pakakas/attwibutify#readme"
+  "homepage": "https://github.com/pakakas/attwind#readme"
 }
