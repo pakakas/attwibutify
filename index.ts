@@ -32,8 +32,7 @@ const ATTR_CSS: Record<string, string> = {
   "max-w-2xl": "max-width: 42rem",
   "max-w-sm": "max-width: 24rem",
   "min-h-50px": "min-height: 50px",
-  "size-4": "width: 1rem; height: 1rem",
-  "size-9": "width: 2.25rem; height: 2.25rem",
+  "size-full": "width: 100%; height: 100%",
 
   // overflow
   "overflow-y-auto": "overflow-y: auto",
@@ -205,11 +204,13 @@ function resolveAttr(attr: string): string | null {
     return FONT[t[1]];
   }
 
-  // 4. Width/Height: w-N, h-N
-  const wh = attr.match(/^(w|h)-([\d.]+)$/);
+  // 4. Width/Height/Size dinamis: {w|h|min-w|max-w|min-h|max-h|size}-N
+  const wh = attr.match(/^(w|h|min-w|max-w|min-h|max-h|size)-([\d.]+)$/);
   if (wh) {
-    const size = SPACING_SCALE[wh[2]];
-    if (size) return `${wh[1] === "w" ? "width" : "height"}: ${size}`;
+    const size = SPACING_SCALE[wh[2]] ?? `${Number(wh[2]) * 0.25}rem`;
+    if (wh[1] === "size") return `width: ${size}; height: ${size}`;
+    const PROP: Record<string, string> = { w: "width", h: "height", "min-w": "min-width", "max-w": "max-width", "min-h": "min-height", "max-h": "max-height" };
+    return `${PROP[wh[1]]}: ${size}`;
   }
 
   // 5. Ukuran dinamis: {w|h|min-w|max-w|min-h|max-h}-{angka}{pct|px|rem|em|vh|vw}  (mis. max-w-85pct, min-h-50px)
