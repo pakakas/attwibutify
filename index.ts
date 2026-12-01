@@ -306,8 +306,23 @@ function collect(source: string) {
   let tm;
   const ternaryRegex = /\.\.\.\s*attrs\(\s*[^)]*\?\s*["']([^"']+)["']\s*:\s*["']([^"']+)["']\s*\)/g;
   while ((tm = ternaryRegex.exec(template)) !== null) {
-    for (const attr of tm[1].split(/\s+/)) found.add(attr);
-    for (const attr of tm[2].split(/\s+/)) found.add(attr);
+    for (const attr of tm[1].split(/\s+/)) if (attr) found.add(attr);
+    for (const attr of tm[2].split(/\s+/)) if (attr) found.add(attr);
+  }
+
+  const whenRegex = /\.\.\.\s*attrsWhen\(\s*[^,]+,\s*["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?\s*\)/g;
+  while ((tm = whenRegex.exec(template)) !== null) {
+    for (const attr of tm[1].split(/\s+/)) if (attr) found.add(attr);
+    if (tm[2]) for (const attr of tm[2].split(/\s+/)) if (attr) found.add(attr);
+  }
+
+  const byRegex = /\.\.\.\s*attrsBy\(\s*[^,]+,\s*\{([\s\S]*?)\}\s*\)/g;
+  while ((tm = byRegex.exec(template)) !== null) {
+    const strRegex = /["']([^"']+)["']/g;
+    let sm;
+    while ((sm = strRegex.exec(tm[1])) !== null) {
+      for (const attr of sm[1].split(/\s+/)) if (attr) found.add(attr);
+    }
   }
 }
 
