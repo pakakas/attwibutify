@@ -273,7 +273,7 @@ async function generateTWCSS() {
   if (!existsSync(outDir))
     await mkdir(outDir, { recursive: true });
 
-  await writeFile(join(outDir, `tw${version}.css`), css, "utf-8");
+  await writeFile(join(outDir, `attwibutify${version}.css`), css, "utf-8");
   console.log(`✓ bundle.css generated (${found.size} attrs, ${rules.length} rules)`);
 }
 
