@@ -263,7 +263,7 @@ Supported spread helpers:
 - `attrsWhen(...)`
 - `attrsBy(...)`
 
-There is no `attrs(...)` helper in `index.ts`. `<script>` and `<style>` blocks are removed before template scanning.
+`<script>` and `<style>` blocks are removed before template scanning.
 
 ## Generated CSS
 
