@@ -41,21 +41,7 @@ const ATTR_CSS: Record<string, string> = {
   "overflow-visible": "overflow: visible",
 
   // spacing
-  "p-4": "padding: 1rem",
-  "p-8": "padding: 2rem",
-  "p-3": "padding: 0.75rem",
-  "px-1": "padding-left: 0.25rem; padding-right: 0.25rem",
-  "px-2": "padding-left: 0.5rem; padding-right: 0.5rem",
-  "px-4": "padding-left: 1rem; padding-right: 1rem",
-  "py-2": "padding-top: 0.5rem; padding-bottom: 0.5rem",
   "py-2-5": "padding-top: 0.625rem; padding-bottom: 0.625rem",
-  "pb-2": "padding-bottom: 0.5rem",
-  "pr-1": "padding-right: 0.25rem",
-  "pt-4": "padding-top: 1rem",
-  "mb-1": "margin-bottom: 0.25rem",
-  "mb-2": "margin-bottom: 0.5rem",
-  "mb-4": "margin-bottom: 1rem",
-  "gap-2": "gap: 0.5rem",
 
   // typography
   "text-xs": "font-size: 0.75rem; line-height: 1rem",
