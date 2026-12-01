@@ -46,7 +46,7 @@ At build startup, attwibutify:
 
 1. scans `src/**/*.svelte`;
 2. removes `<script>` and `<style>` blocks;
-3. collects utility attributes from Svelte elements and supported spread helpers;
+3. collects bare attributes from Svelte elements and utility strings in `attrsWhen(...)` and `attrsBy(...)` spread helpers;
 4. resolves collected names into CSS declarations; and
 5. writes `static/attwibutify.css`.
 
@@ -141,7 +141,7 @@ min-w-N, max-w-N, min-h-N, max-h-N
 max-w-sm, max-w-2xl, max-w-5xl
 ```
 
-Dynamic units are supported with these suffixes:
+Dynamic units are supported for width and height utilities with these suffixes:
 
 ```text
 pct, px, rem, em, vh, vw
@@ -234,7 +234,7 @@ not-aria-selected:border-none
 A `not-aria-*` prefix becomes `:not([aria-*])`. For example:
 
 ```css
-[not-aria-selected\:border-none]:not([aria-selected]) {
+[not-aria-selected\\:border-none]:not([aria-selected]) {
   border: none;
 }
 ```
@@ -247,11 +247,9 @@ Bare attributes are collected from ordinary Svelte markup:
 <div flex px-4 rounded-lg></div>
 ```
 
-Utility strings in these spread helpers are also detected:
+The plugin also scans utility strings in these spread helper calls:
 
 ```svelte
-<div {...attrs(active ? "bg-primary text-primary-foreground" : "bg-muted text-foreground")}></div>
-
 <div {...attrsWhen(active, "bg-primary text-primary-foreground")}></div>
 
 <div {...attrsBy(state, {
@@ -260,13 +258,12 @@ Utility strings in these spread helpers are also detected:
 })}></div>
 ```
 
-Supported helpers:
+Supported spread helpers:
 
-- `attrs(...)`
 - `attrsWhen(...)`
 - `attrsBy(...)`
 
-`<script>` and `<style>` blocks are removed before template scanning.
+There is no `attrs(...)` helper in `index.ts`. `<script>` and `<style>` blocks are removed before template scanning.
 
 ## Generated CSS
 
@@ -283,11 +280,11 @@ Responsive rules are emitted as:
 
 ```css
 @media (min-width: 640px) {
-  [sm\:p-6] { padding: 1.5rem; }
+  [sm\\:p-6] { padding: 1.5rem; }
 }
 
 @media (min-width: 768px) {
-  [md\:p-8] { padding: 2rem; }
+  [md\\:p-8] { padding: 2rem; }
 }
 ```
 
