@@ -296,12 +296,6 @@ function collect(source: string) {
   }
 
   let tm;
-  const ternaryRegex = /\.\.\.\s*attrs\(\s*[^)]*\?\s*["']([^"']+)["']\s*:\s*["']([^"']+)["']\s*\)/g;
-  while ((tm = ternaryRegex.exec(template)) !== null) {
-    for (const attr of tm[1].split(/\s+/)) if (attr) found.add(attr);
-    for (const attr of tm[2].split(/\s+/)) if (attr) found.add(attr);
-  }
-
   const whenRegex = /\.\.\.\s*attrsWhen\(\s*[^,]+,\s*["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?\s*\)/g;
   while ((tm = whenRegex.exec(template)) !== null) {
     for (const attr of tm[1].split(/\s+/)) if (attr) found.add(attr);
