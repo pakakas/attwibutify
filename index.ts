@@ -183,8 +183,8 @@ function resolveAttr(attr: string): string | null {
   const m = attr.match(/^(p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap)-([\d.]+)$/);
   if (m) {
     const [, prefix, val] = m;
-    const size = SPACING_SCALE[val];
-    if (size && SPACING_PREFIX[prefix]) {
+    const size = SPACING_SCALE[val] ?? `${Number(val) * 0.25}rem`;
+    if (SPACING_PREFIX[prefix]) {
       return SPACING_PREFIX[prefix].map(p => `${p}: ${size}`).join("; ");
     }
   }
@@ -237,8 +237,9 @@ function resolveAttr(attr: string): string | null {
   if (z) return `z-index: ${z[1] ? "-" : ""}${z[2]}`;
 
   const neg = attr.match(/^(p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap)-neg([\d.]+)$/);
-  if (neg && SPACING_SCALE[neg[2]] && SPACING_PREFIX[neg[1]]) {
-    const size = SPACING_SCALE[neg[2]] === "0" ? "0" : `-${SPACING_SCALE[neg[2]]}`;
+  if (neg && SPACING_PREFIX[neg[1]]) {
+    const raw = SPACING_SCALE[neg[2]] ?? `${Number(neg[2]) * 0.25}rem`;
+    const size = raw === "0" ? "0" : `-${raw}`;
     return SPACING_PREFIX[neg[1]].map((p) => `${p}: ${size}`).join("; ");
   }
 
