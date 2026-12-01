@@ -13,7 +13,8 @@
 ## Optional Control Prefixes in `.tw`
 - To clarify `{#if}` / `{:else}` branches in `.tw`, an optional control prefix may be written without a closing `{/if}`:
   ```html
-  {#if isAssistant} <div items-start>
+  {#if isAssistant}
+          <div items-start>
   {:else} <div items-end>
   ```
 - Control prefixes are optional and do not cause errors because `HTMLRewriter` only traverses HTML element tags and ignores normal text.
