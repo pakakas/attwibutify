@@ -2,6 +2,7 @@
   "name": "attwibutify",
   "version": "0.1.0",
   "description": "A Bun/esbuild plugin that generates CSS from utility attributes in Svelte components.",
+  "license": "MIT",
   "type": "module",
   "main": "./index.ts",
   "exports": {
@@ -9,7 +10,8 @@
   },
   "files": [
     "index.ts",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "bun",
