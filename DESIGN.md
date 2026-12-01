@@ -1,4 +1,4 @@
-# Attwibutify Design
+# Attwind Design
 
 ## `.svelte` + `.tw` Separation
 - `.svelte` contains the HTML structure and logic (`<script>`, `{#if}`, `{#each}`, and so on).
@@ -7,7 +7,7 @@
 
 ## Optional `.tw` Files
 - `.tw` is optional. If a `.svelte` file is simple, it can be used without a corresponding `.tw` file.
-- When a `.tw` file exists, `Attwibutify` merges its attributes into the matching elements in the `.svelte` file.
+- When a `.tw` file exists, `Attwind` merges its attributes into the matching elements in the `.svelte` file.
 - If no `.tw` file is provided, the `.svelte` file is left unchanged.
 
 ## Optional Control Prefixes in `.tw`
