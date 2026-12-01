@@ -33,6 +33,7 @@ const ATTR_CSS: Record<string, string> = {
   "max-w-sm": "max-width: 24rem",
   "min-h-50px": "min-height: 50px",
   "size-full": "width: 100%; height: 100%",
+  "sr-only": "position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0",
   "animate-spinner-fade": "animation: spinner-fade 1.2s linear infinite",
 
   // overflow
@@ -107,6 +108,7 @@ const ATTR_CSS: Record<string, string> = {
   "inset-0": "inset: 0",
   "mx-auto": "margin-left: auto; margin-right: auto",
   "size-full": "width: 100%; height: 100%",
+  "sr-only": "position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0",
   "animate-spinner-fade": "animation: spinner-fade 1.2s linear infinite",
   "max-w-5xl": "max-width: 64rem",
   "text-pretty": "text-wrap: pretty",
