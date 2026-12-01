@@ -1,0 +1,30 @@
+{
+  "name": "attwibutify",
+  "version": "0.1.0",
+  "description": "A Bun/esbuild plugin that generates CSS from utility attributes in Svelte components.",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "README.md"
+  ],
+  "keywords": [
+    "bun",
+    "esbuild",
+    "svelte",
+    "css",
+    "attributes",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pakakas/attwibutify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pakakas/attwibutify/issues"
+  },
+  "homepage": "https://github.com/pakakas/attwibutify#readme"
+}
