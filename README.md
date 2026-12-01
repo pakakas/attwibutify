@@ -1,8 +1,8 @@
 # attwibutify
 
-A Bun/esbuild plugin that turns Svelte utility attributes into generated CSS.
+A Bun/esbuild plugin that turns bare Svelte utility attributes into generated CSS.
 
-Instead of placing utility names inside `class`, `attwibutify` discovers bare attributes in your `.svelte` files and generates a CSS file containing the corresponding rules.
+Instead of placing utility names inside `class`, `attwibutify` discovers attributes in `.svelte` files and creates CSS selectors for them.
 
 ```svelte
 <div flex items-center p-4 rounded-lg>
@@ -13,12 +13,13 @@ Instead of placing utility names inside `class`, `attwibutify` discovers bare at
 ## Features
 
 - Scans `src/**/*.svelte` files
-- Supports layout, spacing, sizing, typography, color, border, shadow, positioning, and animation utilities
-- Supports responsive variants such as `sm:p-6` and `md:p-8`
-- Supports state variants such as `hover`, `focus`, `active`, and `disabled`
+- Supports layout, spacing, sizing, typography, colors, borders, shadows, positioning, and animation utilities
+- Supports state variants such as `hover`, `focus`, `active`, `disabled`, and `not-aria-*`
 - Supports dynamic spacing and sizing values
-- Generates `static/tw.css` automatically
-- Detects ternary attributes passed through `{...attrs(...)}`
+- Supports negative spacing and z-index values
+- Supports color opacity-like mixes using `-divN`
+- Detects utility attributes in ternary and helper-based spread expressions
+- Generates `static/attwibutify.css` automatically
 
 ## Example
 
@@ -30,7 +31,7 @@ Given this component:
 </button>
 ```
 
-The plugin generates CSS rules for the discovered attributes:
+The plugin generates selectors such as:
 
 ```css
 [flex] {
@@ -53,6 +54,16 @@ The plugin generates CSS rules for the discovered attributes:
 
 ## Supported Utility Patterns
 
+### Layout and positioning
+
+```text
+flex, inline-flex, inline-block, flex-col, flex-1
+items-center, items-start, items-end
+justify-center, justify-between, justify-end
+relative, absolute, fixed, sticky, inset-0
+mx-auto, mt-auto, size-full
+```
+
 ### Spacing
 
 ```text
@@ -62,12 +73,28 @@ gap-2
 mt-neg4, px-neg2
 ```
 
+Negative spacing follows this convention:
+
+```text
+mt-neg4 -> margin-top: -1rem
+px-neg2 -> padding-left: -0.5rem; padding-right: -0.5rem
+```
+
 ### Sizing
 
 ```text
-w-full, h-full, size-4, size-9
-w-2, h-2, min-h-50px
+w-full, h-full, w-2, h-2, size-4, size-9
+min-h-50px, max-w-sm, max-w-2xl, max-w-5xl
 w-85pct, max-w-42rem, min-h-20vh
+```
+
+Dynamic sizing supports `pct`, `px`, `rem`, `em`, `vh`, and `vw` units:
+
+```text
+w-75pct
+h-20rem
+min-w-12px
+max-h-80vh
 ```
 
 ### Typography
@@ -75,29 +102,35 @@ w-85pct, max-w-42rem, min-h-20vh
 ```text
 text-xs, text-sm, text-base, text-lg, text-xl
 text-2xl, text-3xl, text-4xl, text-5xl
-font-medium, font-semibold, tracking-tight
-whitespace-pre-wrap, text-center, capitalize
+font-medium, font-semibold, tracking-tight, leading-relaxed
+whitespace-pre-wrap, text-center, text-pretty, capitalize
 ```
 
 ### Colors
 
 ```text
-bg-primary, bg-muted, bg-background, bg-transparent
-text-foreground, text-muted-foreground
-text-muted-foreground-div85
-border-border-40
+bg-background, bg-card, bg-popover, bg-primary, bg-muted, bg-transparent
+text-foreground, text-card-foreground, text-primary-foreground
+text-muted-foreground, border-border
 ```
 
 The `-divN` convention represents an opacity-like color mix:
 
 ```text
 text-muted-foreground-div85
+bg-primary-div50
+border-border-div40
 ```
-
-becomes:
 
 ```css
 color: color-mix(in oklab, var(--muted-foreground) 85%, transparent);
+```
+
+### Z-index
+
+```text
+z-10   -> z-index: 10
+z-neg10 -> z-index: -10
 ```
 
 ## Variants
@@ -107,20 +140,25 @@ Use variants before the utility name:
 ```text
 hover:bg-primary
 focus:ring-3
+active:bg-muted
 disabled:pointer-events-none
 not-aria-selected:border-none
-sm:p-6
-md:p-8
 ```
 
-Supported state prefixes include `hover`, `focus`, `active`, `disabled`, and `not-aria-*`.
+Supported state prefixes are `hover`, `focus`, `active`, `disabled`, and `not-aria-*`.
+
+The plugin converts `not-aria-selected:border-none` into an attribute selector such as:
+
+```css
+:not([aria-selected])
+```
 
 ## Generated Output
 
 The plugin writes generated styles to:
 
 ```text
-static/tw.css
+static/attwibutify.css
 ```
 
 At build startup, it:
@@ -135,19 +173,31 @@ The output may include:
 
 - Attribute selectors
 - Pseudo-class and attribute selectors
-- Special `space-y-4` child rules
+- The special `[space-y-4] > * + *` child rule
 - The `pulse` keyframes animation
-- Fixed `640px` and `768px` media queries
+- Fixed `640px` and `768px` responsive rules
+
+The responsive output currently includes:
+
+```css
+@media (min-width: 640px) {
+  [sm\:p-6] { padding: 1.5rem; }
+}
+
+@media (min-width: 768px) {
+  [md\:p-8] { padding: 2rem; }
+}
+```
 
 ## Setup
 
 Requirements:
 
 - Bun
-- A Bun build configured with the esbuild-compatible plugin API
-- Svelte components inside the `src` directory
+- An esbuild-compatible build API
+- Svelte components inside `src`
 
-Place the plugin in a file that exports its configuration, for example:
+Place the plugin in a file that exports its configuration:
 
 ```ts
 import attwibutify from "./index.ts";
@@ -159,17 +209,15 @@ await Bun.build({
 });
 ```
 
-Then load the generated stylesheet in your application:
+Then load the generated stylesheet:
 
 ```html
-<link rel="stylesheet" href="/tw.css" />
+<link rel="stylesheet" href="/attwibutify.css" />
 ```
 
 ## Attribute Collection
 
 The plugin removes `<script>` and `<style>` blocks before scanning each Svelte component. It then finds HTML tags and collects bare attributes that do not contain `=`.
-
-For example:
 
 ```svelte
 <div flex px-4 rounded-lg></div>
@@ -177,22 +225,34 @@ For example:
 
 adds `flex`, `px-4`, and `rounded-lg` to the generated stylesheet.
 
-It also recognizes ternary attribute lists in spread expressions:
+It also recognizes utility lists in spread expressions:
 
 ```svelte
 <div {...attrs(active ? "bg-primary text-white" : "bg-muted text-foreground")}></div>
 ```
 
+Supported spread helpers are:
+
+- `attrs(...)`
+- `attrsWhen(...)`
+- `attrsBy(...)`
+
+```svelte
+<div {...attrsWhen(active, "bg-primary text-primary-foreground")}></div>
+<div {...attrsBy(state, { open: "block opacity-100", closed: "hidden opacity-0" })}></div>
+```
+
 ## Notes and Limitations
 
-- Utility definitions are maintained in `ATTR_CSS` and resolver functions inside `index.ts`.
+- Utility definitions are maintained in `ATTR_CSS`, `SPACING_SCALE`, `SPACING_PREFIX`, and `resolveAttr()` inside `index.ts`.
 - Unknown attributes are ignored.
 - Attribute values are not used for utility extraction.
-- The plugin currently watches Svelte loads through the esbuild `onLoad` hook and regenerates CSS 200 ms after the latest Svelte file load.
-- `scanSources()` is intended to scan `src`; it prints a warning when that directory does not exist.
+- Bare attributes in `<script>` and `<style>` blocks are excluded.
+- The plugin watches Svelte loads through the esbuild `onLoad` hook and regenerates CSS 200 ms after the latest Svelte file load.
+- `scanSources()` scans `src`; it prints a warning when that directory does not exist.
 - Responsive CSS currently contains fixed rules for `sm:p-6` and `md:p-8`.
-- Output generation uses `Bun.Glob` and `Bun`, so it is intended for a Bun environment rather than Node.js alone.
-- The generated CSS file is fixed to `static/tw.css`.
+- The implementation uses `Bun.Glob` and Bun APIs, so it is intended for a Bun environment.
+- The generated stylesheet is fixed to `static/attwibutify.css`.
 
 ## Development
 
@@ -202,7 +262,7 @@ Run a Bun build that includes the plugin:
 bun run build
 ```
 
-Rebuild it after changing:
+Rebuild after changing:
 
 - `ATTR_CSS`
 - `SPACING_SCALE`
